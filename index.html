@@ -30,6 +30,104 @@
     position: relative;
   }
 
+  /* =========================================
+     AMBIENTE NAVIDEÑO (LIVIANO Y FLUIDO)
+     ========================================= */
+  #snow-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .logo-container-outer {
+    position: relative;
+    margin-top: -170px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Gorro navideño SVG ajustado al círculo blanco */
+  .santa-hat-svg {
+    position: absolute;
+    top: -42px;
+    right: -8px;
+    width: 115px;
+    height: 115px;
+    transform: rotate(24deg);
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+    pointer-events: none;
+    z-index: 10;
+    transition: transform 0.3s ease;
+  }
+
+  .logo-container-outer:hover .santa-hat-svg {
+    transform: rotate(28deg) scale(1.04);
+  }
+
+  .christmas-lights-bar {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 10px;
+    margin-bottom: 18px;
+    pointer-events: none;
+  }
+
+  .light-bulb {
+    width: 9px;
+    height: 13px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: twinkle 1.5s infinite alternate;
+  }
+
+  .light-bulb:nth-child(4n+1) { background: #ff3b3b; box-shadow: 0 0 8px #ff3b3b; animation-delay: 0s; }
+  .light-bulb:nth-child(4n+2) { background: #10b981; box-shadow: 0 0 8px #10b981; animation-delay: 0.4s; }
+  .light-bulb:nth-child(4n+3) { background: #ffcc00; box-shadow: 0 0 8px #ffcc00; animation-delay: 0.8s; }
+  .light-bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; animation-delay: 1.2s; }
+
+  @keyframes twinkle {
+    0% { opacity: 0.35; transform: scale(0.88); }
+    100% { opacity: 1; transform: scale(1.15); }
+  }
+
+  .navidad-subtitle {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #ffcc00;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .christmas-footer-decor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1.35rem;
+    margin-bottom: 4px;
+    user-select: none;
+  }
+
+  .reindeer-hop {
+    display: inline-block;
+    animation: hop 2.2s ease-in-out infinite;
+  }
+
+  @keyframes hop {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
   /* Animación de ondas sutiles en el fondo */
   body::before, body::after {
     content: "";
@@ -79,7 +177,7 @@
 
   .header { 
     text-align: center; 
-    margin-bottom: 25px; 
+    margin-bottom: 20px; 
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -95,8 +193,6 @@
     justify-content: center;
     align-items: center;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-    margin-top: -170px; /* Mantiene el círculo centrado en el borde superior */
-    margin-bottom: 20px;
     border: 4px solid #e2e8f0;
     overflow: hidden; /* Evita que el logo se salga del círculo si sube demasiado */
   }
@@ -220,7 +316,7 @@
     text-shadow: 0 0 10px rgba(255, 204, 0, 0.25);
   }
 
-  footer { margin-top: 30px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  footer { margin-top: 28px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 
   .floating-btn {
     position: fixed; bottom: 30px; right: 30px;
@@ -257,12 +353,46 @@
 </head>
 <body>
 
+<!-- LIENZO DE NIEVE NAVIDEÑA -->
+<canvas id="snow-canvas"></canvas>
+
 <div class="app-container">
   <div class="header">
-    <div class="logo-wrapper">
-      <img src="https://archive.org/download/salasmet_logo_transparente/salasmet_logo_transparente.png" alt="Logo SalasMet">
+    <div class="logo-container-outer">
+      <!-- GORRO NAVIDEÑO SVG PERSONALIZADO -->
+      <svg class="santa-hat-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hatRed" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff3b30"/>
+            <stop offset="60%" stop-color="#c0392b"/>
+            <stop offset="100%" stop-color="#7b241c"/>
+          </linearGradient>
+          <linearGradient id="furWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#dce4ec"/>
+          </linearGradient>
+        </defs>
+        <path d="M 18 76 C 24 32, 62 12, 98 36 C 85 45, 78 58, 76 76 Z" fill="url(#hatRed)"/>
+        <path d="M 88 30 C 102 35, 110 50, 105 64 C 96 58, 86 48, 78 44 Z" fill="url(#hatRed)"/>
+        <rect x="12" y="70" width="70" height="18" rx="9" fill="url(#furWhite)"/>
+        <circle cx="105" cy="66" r="11" fill="url(#furWhite)"/>
+      </svg>
+
+      <div class="logo-wrapper">
+        <img src="https://archive.org/download/salasmet_logo_transparente/salasmet_logo_transparente.png" alt="Logo SalasMet">
+      </div>
     </div>
+
     <h2>Psicrometría</h2>
+    <div class="navidad-subtitle">🎄 ¡Felices Fiestas! ✨</div>
+  </div>
+
+  <!-- GUIRNALDA DE LUCES NAVIDEÑAS -->
+  <div class="christmas-lights-bar" aria-hidden="true">
+    <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+    <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+    <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+    <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
   </div>
 
   <div class="toggle-container">
@@ -293,6 +423,15 @@
   </div>
 
   <footer>
+    <!-- RENOS Y REGALOS DE NAVIDAD -->
+    <div class="christmas-footer-decor" aria-hidden="true">
+      <span>🎁</span>
+      <span class="reindeer-hop">🦌</span>
+      <span>🛷</span>
+      <span>🎄</span>
+      <span>🎁</span>
+    </div>
+
     <div style="background: #1a1d24; padding: 6px 20px; border-radius: 12px; border: 1px solid #3f4859; display: flex; align-items: center; gap: 10px;">
       <span style="font-size: 0.8rem; color: #94a3b8; letter-spacing: 1px; font-weight: 700;">VISITAS</span>
       <span id="visit-counter" style="font-size: 1.3rem; font-weight: 700; color: #38bdf8;">...</span>
@@ -409,6 +548,52 @@ fetch(WORKER_URL)
   .then(response => response.json())
   .then(data => { document.getElementById('visit-counter').innerText = data.visitas; })
   .catch(error => { document.getElementById('visit-counter').innerText = '---'; });
+
+// =========================================
+// NIEVE NAVIDEÑA LIGERA Y OPTIMIZADA
+// =========================================
+const snowCanvas = document.getElementById('snow-canvas');
+const sCtx = snowCanvas.getContext('2d', { alpha: true });
+let sWidth = snowCanvas.width = window.innerWidth;
+let sHeight = snowCanvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+  sWidth = snowCanvas.width = window.innerWidth;
+  sHeight = snowCanvas.height = window.innerHeight;
+});
+
+const snowflakes = Array.from({ length: 55 }, () => ({
+  x: Math.random() * sWidth,
+  y: Math.random() * sHeight,
+  r: Math.random() * 2.8 + 1.4,
+  d: Math.random() * 0.9 + 0.5,
+  drift: Math.random() * 0.5 - 0.25
+}));
+
+function animateSnow() {
+  if (!document.hidden) {
+    sCtx.clearRect(0, 0, sWidth, sHeight);
+    sCtx.fillStyle = "rgba(255, 255, 255, 0.72)";
+    sCtx.beginPath();
+    for (let i = 0; i < snowflakes.length; i++) {
+      const f = snowflakes[i];
+      sCtx.moveTo(f.x, f.y);
+      sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      f.y += f.d;
+      f.x += f.drift;
+      if (f.y > sHeight) {
+        f.y = -5;
+        f.x = Math.random() * sWidth;
+      }
+      if (f.x > sWidth) f.x = 0;
+      if (f.x < 0) f.x = sWidth;
+    }
+    sCtx.fill();
+  }
+  requestAnimationFrame(animateSnow);
+}
+
+animateSnow();
 </script>
 </body>
 </html>
